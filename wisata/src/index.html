@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="../dist/output.css" />
+  <title>Wisata Pengkol Nglipar</title>
+
+  <style>
+    .parallax {
+      transform: translateY(var(--parallax-y, 0));
+      transition: transform 0.08s linear;
+    }
+    html, body { overflow-x: hidden; }
+  </style>
+</head>
+
+<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition">
+
+<!-- NAVBAR -->
+<header id="navbar" class="fixed top-0 w-full z-50 transition-all">
+  <nav class="px-8 py-4 flex justify-between items-center
+              backdrop-blur-lg bg-white/20 dark:bg-black/20 border-b border-white/10">
+    <h1 class="text-2xl font-bold text-blue-600 dark:text-blue-400">Wisata Pengkol</h1>
+
+    <ul class="hidden md:flex space-x-6 font-semibold text-gray-800 dark:text-gray-100">
+      <li><a href="#home" class="hover:text-blue-500 transition">Home</a></li>
+      <li><a href="#unggulan" class="hover:text-blue-500 transition">Wisata</a></li>
+      <li><a href="#tentang" class="hover:text-blue-500 transition">Tentang</a></li>
+      <li><a href="#kontak" class="hover:text-blue-500 transition">Kontak</a></li>
+    </ul>
+
+    <!-- Dark Mode Button -->
+    <button id="darkToggle"
+      class="flex items-center relative bg-gray-200 dark:bg-gray-700 
+             rounded-full w-24 h-10 px-2 cursor-pointer select-none"
+      aria-label="Toggle dark mode">
+      <span class="absolute left-2 text-gray-600 dark:text-yellow-400 text-xl">🌙</span>
+      <span class="absolute right-2 text-yellow-500 dark:text-gray-300 text-xl">☀️</span>
+      <div id="toggleCircle"
+        class="absolute top-1 left-1 w-8 h-8 bg-white rounded-full shadow 
+               transform transition-all duration-300 ease-out"></div>
+    </button>
+  </nav>
+</header>
+
+<!-- HERO SECTION -->
+<section id="home" class="relative h-screen w-full overflow-hidden pt-20">
+  <div id="hero-bg"
+       class="absolute inset-0 bg-cover bg-center parallax"
+       style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600');">
+  </div>
+
+  <div class="absolute inset-0 bg-black/50"></div>
+
+  <div class="absolute inset-0 flex flex-col justify-center items-center text-center text-white px-6">
+    <h1 class="text-5xl md:text-6xl font-bold mb-4">Selamat Datang di Desa Pengkol</h1>
+    <p class="text-xl md:text-2xl mb-6">Jelajahi Keindahan Alam & Budaya Gunungkidul</p>
+    <a href="#unggulan" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xl text-lg font-semibold transition">
+      Mulai Jelajah
+    </a>
+  </div>
+</section>
+
+<!-- UNGGULAN -->
+<section id="unggulan" class="w-full bg-black text-white py-20">
+  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 px-6">
+    
+    <!-- TEXT LEFT -->
+    <div class="flex flex-col justify-center space-y-6">
+      <p class="uppercase tracking-widest text-gray-400">Spotlight</p>
+      <h2 class="text-5xl font-bold leading-tight">Destinasi Wisata <br> Unggulan</h2>
+      <p class="text-gray-300 leading-relaxed">
+        Temukan pesona terbaik dari wisata Pengkol dengan alam yang memukau,
+        budaya yang unik, dan pengalaman berkesan.
+      </p>
+
+      <a href="#galeri"
+        class="inline-flex items-center gap-2 border border-gray-300 py-3 px-6 rounded-lg hover:bg-white hover:text-black transition-all">
+        Jelajahi Wisata →
+      </a>
+
+      <div class="mt-10">
+        <div class="text-3xl font-bold mb-3">
+          <span id="slideNow">01</span> <span class="text-gray-500"> / 04</span>
+        </div>
+        <div class="w-full h-1 bg-gray-700 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-white w-1 transition-all"></div>
+        </div>
+        <div class="flex gap-4 mt-5">
+          <button id="prevBtn" class="p-3 bg-gray-800 rounded-full hover:bg-gray-700">←</button>
+          <button id="nextBtn" class="p-3 bg-gray-800 rounded-full hover:bg-gray-700">→</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDER RIGHT -->
+    <div class="overflow-hidden relative">
+      <div id="slider" class="flex gap-6 transition-transform duration-500">
+
+        <div class="min-w-[350px] md:min-w-[450px] bg-gray-900/60 backdrop-blur-lg rounded-2xl p-5 text-white shadow-xl">
+          <img src="img/destinasi/destinasi1.jpg" class="w-full h-60 object-cover rounded-xl mb-4">
+          <h3 class="text-2xl font-bold mb-2">Danau Toba</h3>
+          <p class="text-gray-300 text-sm">Keajaiban alam dengan panorama pegunungan hijau.</p>
+        </div>
+
+        <div class="min-w-[350px] md:min-w-[450px] bg-gray-900/60 backdrop-blur-lg rounded-2xl p-5">
+          <img src="img/destinasi/destinasi5.jpg" class="w-full h-60 object-cover rounded-xl mb-4">
+          <h3 class="text-2xl font-bold mb-2">Candi Borobudur</h3>
+          <p class="text-gray-300 text-sm">Ikon budaya dunia dengan arsitektur megah.</p>
+        </div>
+
+        <div class="min-w-[350px] md:min-w-[450px] bg-gray-900/60 backdrop-blur-lg rounded-2xl p-5">
+          <img src="img/destinasi/destinasi3.jpg" class="w-full h-60 object-cover rounded-xl mb-4">
+          <h3 class="text-2xl font-bold mb-2">Labuan Bajo</h3>
+          <p class="text-gray-300 text-sm">Surga wisata tropis dengan lautan biru jernih.</p>
+        </div>
+
+        <div class="min-w-[350px] md:min-w-[450px] bg-gray-900/60 backdrop-blur-lg rounded-2xl p-5">
+          <img src="img/destinasi/destinasi4.jpg" class="w-full h-60 object-cover rounded-xl mb-4">
+          <h3 class="text-2xl font-bold mb-2">Bromo</h3>
+          <p class="text-gray-300 text-sm">Keindahan sunrise dengan lautan pasir legendaris.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALERI FOTO -->
+<section id="galeri" class="max-w-6xl mx-auto mt-20 px-4">
+  <h3 class="text-3xl font-bold mb-6 text-gray-800 dark:text-gray-100">Galeri Kegiatan</h3>
+
+  <div class="relative">
+
+    <button id="prevGaleri"
+      class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 
+             text-white p-3 rounded-full z-20 backdrop-blur">‹</button>
+
+    <div id="galeriSlider"
+      class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-2 pb-4"></div>
+
+    <button id="nextGaleri"
+      class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 
+             text-white p-3 rounded-full z-20 backdrop-blur">›</button>
+
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang" class="py-16 max-w-4xl mx-auto px-6">
+  <h2 class="text-3xl font-bold text-blue-700 dark:text-blue-400 mb-6">Tentang Desa Pengkol</h2>
+  <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+    Desa Pengkol terletak di Kecamatan Nglipar, Gunungkidul. 
+    Desa ini terkenal dengan potensi wisata alam, sungai, perbukitan, dan masyarakat yang ramah.
+  </p>
+</section>
+
+<!-- MAP -->
+<section class="px-6 max-w-4xl mx-auto pb-20">
+  <h2 class="text-3xl font-bold text-blue-700 dark:text-blue-300 mb-4">Lokasi Desa</h2>
+  <iframe 
+  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3954.702780486813!2d110.66340000000001!3d-7.850300000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a52b70e7f20d1%3A0x8d6c6b1bdea5e7a!2sPengkol%2C%20Nglipar%2C%20Gunungkidul!5e0!3m2!1sid!2sid!4v1733055555555"
+  width="100%" 
+  height="300" 
+  style="border:0;" 
+  allowfullscreen="" 
+  loading="lazy" 
+  referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="kontak" class="bg-blue-700 dark:bg-gray-900 text-white py-10 text-center">
+  <h3 class="text-2xl font-bold mb-2">Kontak & Lokasi</h3>
+  <p>Desa Pengkol, Kecamatan Nglipar, Kabupaten Gunungkidul</p>
+  <p>Telp: 08xx-xxxx-xxxx</p>
+  <p class="mt-6 text-sm opacity-70">© 2025 Website Wisata Pengkol</p>
+</footer>
+
+<!-- ============================
+     SCRIPTS
+============================ -->
+<script>
+/* PARALLAX */
+const hero = document.getElementById("hero-bg");
+window.addEventListener("scroll", () => {
+  hero.style.setProperty("--parallax-y", (window.scrollY * 0.35) + "px");
+});
+
+/* DARK MODE */
+const toggle = document.getElementById("darkToggle");
+const circle = document.getElementById("toggleCircle");
+const html = document.documentElement;
+
+(function initTheme() {
+  const stored = localStorage.getItem("theme");
+  if (stored === "dark" || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    html.classList.add("dark");
+    circle.classList.add("translate-x-12");
+  }
+})();
+
+toggle.addEventListener("click", () => {
+  html.classList.toggle("dark");
+  html.classList.contains("dark") 
+    ? circle.classList.add("translate-x-12")
+    : circle.classList.remove("translate-x-12");
+
+  localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+});
+
+/* SLIDER UNGGULAN */
+const slider = document.getElementById("slider");
+const progressBar = document.getElementById("progressBar");
+const slideNow = document.getElementById("slideNow");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+
+let index = 0;
+const total = slider.children.length;
+
+function updateSlider() {
+  const cardWidth = slider.children[0].getBoundingClientRect().width + 24;
+  slider.style.transform = `translateX(${-index * cardWidth}px)`;
+  slideNow.textContent = String(index + 1).padStart(2, "0");
+  progressBar.style.width = `${((index + 1) / total) * 100}%`;
+}
+
+nextBtn.onclick = () => { index = (index + 1) % total; updateSlider(); };
+prevBtn.onclick = () => { index = (index - 1 + total) % total; updateSlider(); };
+window.addEventListener("load", updateSlider);
+window.addEventListener("resize", updateSlider);
+
+/* GALERI SLIDER */
+const galeriImages = [
+  "img/galeri/foto1.jpg",
+  "img/galeri/foto2.jpg",
+  "img/galeri/foto3.jpg",
+  "img/galeri/foto4.jpg",
+  "img/galeri/foto5.jpg"
+];
+
+const galeriSlider = document.getElementById("galeriSlider");
+const nextGaleriBtn = document.getElementById("nextGaleri");
+const prevGaleriBtn = document.getElementById("prevGaleri");
+
+galeriImages.forEach(src => {
+  const wrap = document.createElement("div");
+  wrap.className =
+    "snap-center flex-shrink-0 w-64 md:w-96 h-40 md:h-64 rounded-xl overflow-hidden shadow-lg bg-gray-200 dark:bg-gray-800 galeri-item";
+
+  wrap.innerHTML = `<img src="${src}" class="w-full h-full object-cover">`;
+  galeriSlider.appendChild(wrap);
+});
+
+function cardGaleriWidth() {
+  const el = document.querySelector("#galeriSlider > .galeri-item");
+  return el ? el.getBoundingClientRect().width + 24 : 300;
+}
+
+prevGaleriBtn.onclick = () =>
+  galeriSlider.scrollBy({ left: -cardGaleriWidth(), behavior: "smooth" });
+
+nextGaleriBtn.onclick = () =>
+  galeriSlider.scrollBy({ left: cardGaleriWidth(), behavior: "smooth" });
+
+</script>
+
+</body>
+</html>
