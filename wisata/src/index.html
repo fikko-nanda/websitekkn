@@ -1,273 +1,1003 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <link rel="stylesheet" href="../dist/output.css" />
-  <title>Wisata Pengkol Nglipar</title>
-
-  <style>
-    .parallax {
-      transform: translateY(var(--parallax-y, 0));
-      transition: transform 0.08s linear;
-    }
-    html, body { overflow-x: hidden; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌿 Desa Makmur Sejahtera - Website Resmi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Tahoma', 'Geneva', 'Verdana', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* HEADER & NAVIGASI */
+        .header {
+            background: linear-gradient(135deg, #2c5530 0%, #4a7c59 100%);
+            color: white;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            background: white;
+            color: #2c5530;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.15);
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), 
+                        url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.95;
+        }
+        
+        /* SECTION STYLES */
+        .section {
+            padding: 60px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #2c5530;
+            margin-bottom: 40px;
+            font-size: 2.2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #4a7c59;
+            border-radius: 2px;
+        }
+        
+        /* INFO DESA SECTION */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            border-top: 5px solid #4a7c59;
+            transition: transform 0.3s;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #4a7c59;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2c5530;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, #4a7c59 0%, #2c5530 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .profile-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .profile-content {
+            padding: 25px;
+        }
+        
+        .profile-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .profile-item:last-child {
+            border-bottom: none;
+        }
+        
+        .profile-label {
+            font-weight: 600;
+            color: #2c5530;
+        }
+        
+        /* UMKM SECTION */
+        .umkm-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .umkm-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .umkm-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.12);
+        }
+        
+        .umkm-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .umkm-content {
+            padding: 25px;
+        }
+        
+        .umkm-category {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2c5530;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .umkm-title {
+            font-size: 1.3rem;
+            color: #2c5530;
+            margin-bottom: 10px;
+        }
+        
+        .umkm-owner {
+            color: #666;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .umkm-description {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .umkm-contact {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        
+        .umkm-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #2c5530;
+        }
+        
+        .umkm-button {
+            background: #4a7c59;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .umkm-button:hover {
+            background: #2c5530;
+        }
+        
+        /* AGENDA SECTION */
+        .agenda-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .agenda-timeline:before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: #4a7c59;
+        }
+        
+        .agenda-item {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            position: relative;
+            margin-left: 60px;
+        }
+        
+        .agenda-date {
+            position: absolute;
+            left: -90px;
+            top: 25px;
+            background: #2c5530;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 70px;
+        }
+        
+        .agenda-day {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .agenda-month {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .agenda-title {
+            font-size: 1.3rem;
+            color: #2c5530;
+            margin-bottom: 10px;
+        }
+        
+        .agenda-time {
+            display: inline-block;
+            background: #e8f5e9;
+            color: #2c5530;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .agenda-location {
+            color: #666;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .agenda-description {
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        /* MAP SECTION */
+        .map-section {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-top: 40px;
+        }
+        
+        .map-header {
+            background: #2c5530;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .map-container {
+            height: 400px;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: #2c5530;
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #a3d977;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .agenda-timeline:before {
+                left: 20px;
+            }
+            
+            .agenda-item {
+                margin-left: 50px;
+            }
+            
+            .agenda-date {
+                left: -70px;
+                min-width: 60px;
+                padding: 8px 12px;
+            }
+            
+            .agenda-day {
+                font-size: 1.5rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .profile-grid, .umkm-grid, .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .agenda-timeline:before {
+                display: none;
+            }
+            
+            .agenda-item {
+                margin-left: 0;
+            }
+            
+            .agenda-date {
+                position: static;
+                display: inline-block;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
 </head>
-
-<body class="bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition">
-
-<!-- NAVBAR -->
-<header id="navbar" class="fixed top-0 w-full z-50 transition-all">
-  <nav class="px-8 py-4 flex justify-between items-center
-              backdrop-blur-lg bg-white/20 dark:bg-black/20 border-b border-white/10">
-    <h1 class="text-2xl font-bold text-blue-600 dark:text-blue-400">Wisata Pengkol</h1>
-
-    <ul class="hidden md:flex space-x-6 font-semibold text-gray-800 dark:text-gray-100">
-      <li><a href="#home" class="hover:text-blue-500 transition">Home</a></li>
-      <li><a href="#unggulan" class="hover:text-blue-500 transition">Wisata</a></li>
-      <li><a href="#tentang" class="hover:text-blue-500 transition">Tentang</a></li>
-      <li><a href="#kontak" class="hover:text-blue-500 transition">Kontak</a></li>
-    </ul>
-
-    <!-- Dark Mode Button -->
-    <button id="darkToggle"
-      class="flex items-center relative bg-gray-200 dark:bg-gray-700 
-             rounded-full w-24 h-10 px-2 cursor-pointer select-none"
-      aria-label="Toggle dark mode">
-      <span class="absolute left-2 text-gray-600 dark:text-yellow-400 text-xl">🌙</span>
-      <span class="absolute right-2 text-yellow-500 dark:text-gray-300 text-xl">☀️</span>
-      <div id="toggleCircle"
-        class="absolute top-1 left-1 w-8 h-8 bg-white rounded-full shadow 
-               transform transition-all duration-300 ease-out"></div>
-    </button>
-  </nav>
-</header>
-
-<!-- HERO SECTION -->
-<section id="home" class="relative h-screen w-full overflow-hidden pt-20">
-  <div id="hero-bg"
-       class="absolute inset-0 bg-cover bg-center parallax"
-       style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=1600');">
-  </div>
-
-  <div class="absolute inset-0 bg-black/50"></div>
-
-  <div class="absolute inset-0 flex flex-col justify-center items-center text-center text-white px-6">
-    <h1 class="text-5xl md:text-6xl font-bold mb-4">Selamat Datang di Desa Pengkol</h1>
-    <p class="text-xl md:text-2xl mb-6">Jelajahi Keindahan Alam & Budaya Gunungkidul</p>
-    <a href="#unggulan" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xl text-lg font-semibold transition">
-      Mulai Jelajah
-    </a>
-  </div>
-</section>
-
-<!-- UNGGULAN -->
-<section id="unggulan" class="w-full bg-black text-white py-20">
-  <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 px-6">
-    
-    <!-- TEXT LEFT -->
-    <div class="flex flex-col justify-center space-y-6">
-      <p class="uppercase tracking-widest text-gray-400">Spotlight</p>
-      <h2 class="text-5xl font-bold leading-tight">Destinasi Wisata <br> Unggulan</h2>
-      <p class="text-gray-300 leading-relaxed">
-        Temukan pesona terbaik dari wisata Pengkol dengan alam yang memukau,
-        budaya yang unik, dan pengalaman berkesan.
-      </p>
-
-      <a href="#galeri"
-        class="inline-flex items-center gap-2 border border-gray-300 py-3 px-6 rounded-lg hover:bg-white hover:text-black transition-all">
-        Jelajahi Wisata →
-      </a>
-
-      <div class="mt-10">
-        <div class="text-3xl font-bold mb-3">
-          <span id="slideNow">01</span> <span class="text-gray-500"> / 04</span>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">
+                    <div class="logo-icon">🌿</div>
+                    <div class="logo-text">
+                        <h1>Pengkol</h1>
+                        <p>Kapanewon Nglipar Kabupaten Gunungkidul</p>
+                    </div>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#info">Info Desa</a></li>
+                    <li><a href="#umkm">UMKM</a></li>
+                    <li><a href="#agenda">Agenda</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+            </nav>
         </div>
-        <div class="w-full h-1 bg-gray-700 rounded-full overflow-hidden">
-          <div id="progressBar" class="h-full bg-white w-1 transition-all"></div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h2>Selamat Datang di Desa Pengkol</h2>
+            <p>Desa yang asri, masyarakat yang mandiri, budaya yang lestari. 
+               Menuju desa mandiri dengan pemberdayaan ekonomi berbasis lokal.</p>
         </div>
-        <div class="flex gap-4 mt-5">
-          <button id="prevBtn" class="p-3 bg-gray-800 rounded-full hover:bg-gray-700">←</button>
-          <button id="nextBtn" class="p-3 bg-gray-800 rounded-full hover:bg-gray-700">→</button>
+    </section>
+
+    <!-- INFO DESA SECTION -->
+    <section class="section" id="info">
+        <div class="container">
+            <h2 class="section-title">📊 Informasi Desa</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <span class="stat-number">6164</span>
+                    <span class="stat-label">Jiwa Penduduk</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏠</div>
+                    <span class="stat-number">1983</span>
+                    <span class="stat-label">KK</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📏</div>
+                    <span class="stat-number">450</span>
+                    <span class="stat-label">Ha Luas Wilayah</span>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌾</div>
+                    <span class="stat-number">32.57</span>
+                    <span class="stat-label">Petani</span>
+                </div>
+            </div>
+            
+            <div class="profile-grid">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <h3>👨‍💼 Kepemimpinan Desa</h3>
+                    </div>
+                    <div class="profile-content">
+                        <div class="profile-item">
+                            <span class="profile-label">Kepala Desa:</span>
+                            <span>Bapak AGUS SUNARJO </span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Sekretaris Desa:</span>
+                            <span>Ibu -</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Badan Permusyawaratan:</span>
+                            <span>9 Anggota</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <h3>📍 Geografis Desa</h3>
+                    </div>
+                    <div class="profile-content">
+                        <div class="profile-item">
+                            <span class="profile-label">Kecamatan:</span>
+                            <span>Kecamatan Nglipar</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Koordinat:</span>
+                            <span>7.5°S, 110.2°E</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Ketinggian:</span>
+                            <span>250 mdpl</span>
+                        </div>
+                        <div class="profile-item">
+                            <span class="profile-label">Iklim:</span>
+                            <span>Tropis Basah</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
+    </section>
 
-    <!-- SLIDER RIGHT -->
-    <div class="overflow-hidden relative">
-      <div id="slider" class="flex gap-6 transition-transform duration-500">
-
-        <div class="min-w-[350px] md:min-w-[450px] bg-gray-900/60 backdrop-blur-lg rounded-2xl p-5 text-white shadow-xl">
-          <img src="img/destinasi/destinasi1.jpg" class="w-full h-60 object-cover rounded-xl mb-4">
-          <h3 class="text-2xl font-bold mb-2">Danau Toba</h3>
-          <p class="text-gray-300 text-sm">Keajaiban alam dengan panorama pegunungan hijau.</p>
+    <!-- UMKM SECTION -->
+    <section class="section" id="umkm" style="background: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">🛍️ Potensi UMKM Desa</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; color: #666; font-size: 1.1rem;">
+                Dukung produk lokal! Berikut UMKM unggulan dari warga Desa Makmur Sejahtera.
+            </p>
+            
+            <div class="umkm-grid">
+                <!-- UMKM 1 -->
+                <div class="umkm-card">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800" 
+                         alt="Keripik Singkong" class="umkm-img">
+                    <div class="umkm-content">
+                        <span class="umkm-category">Makanan Olahan</span>
+                        <h3 class="umkm-title">Keripik Singkong "Rasa Nusantara"</h3>
+                        <div class="umkm-owner">
+                            <span>👨‍🍳 Pemilik: Bapak Joko Susilo</span>
+                        </div>
+                        <p class="umkm-description">
+                            Keripik singkong dengan 7 varian rasa unik: original, balado, keju, rumput laut, 
+                            pedas manis, barbeque, dan sapi panggang. Dibuat dari singkong pilihan tanpa pengawet.
+                        </p>
+                        <div class="umkm-contact">
+                            <span class="umkm-price">Rp 15.000/bungkus</span>
+                            <button class="umkm-button" onclick="alert('Hubungi: 0812-3456-7890')">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- UMKM 2 -->
+                <div class="umkm-card">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800" 
+                         alt="Kerajinan Bambu" class="umkm-img">
+                    <div class="umkm-content">
+                        <span class="umkm-category">Kerajinan Tangan</span>
+                        <h3 class="umkm-title">Kerajinan Bambu "Eco Craft"</h3>
+                        <div class="umkm-owner">
+                            <span>👩‍🎨 Pemilik: Ibu Siti Aminah</span>
+                        </div>
+                        <p class="umkm-description">
+                            Produk kerajinan bambu ramah lingkungan: tempat tisu, vas bunga, lampu hias, 
+                            nampan, dan furniture kecil. Setiap produk dibuat manual dengan teknik tradisional.
+                        </p>
+                        <div class="umkm-contact">
+                            <span class="umkm-price">Rp 50.000 - 300.000</span>
+                            <button class="umkm-button" onclick="alert('Hubungi: 0857-8901-2345')">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- UMKM 3 -->
+                <div class="umkm-card">
+                    <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=800" 
+                         alt="Madu Hutan" class="umkm-img">
+                    <div class="umkm-content">
+                        <span class="umkm-category">Produk Alam</span>
+                        <h3 class="umkm-title">Madu Hutan Asli "Sari Bumi"</h3>
+                        <div class="umkm-owner">
+                            <span>👨🌾 Pemilik: Kelompok Tani Sumber Rejeki</span>
+                        </div>
+                        <p class="umkm-description">
+                            Madu murni hasil panen dari hutan lindung desa. Tanpa pemanis tambahan, 
+                            tanpa pengawet, dikemas secara higienis. Tersedia dalam kemasan 250ml, 500ml, dan 1 liter.
+                        </p>
+                        <div class="umkm-contact">
+                            <span class="umkm-price">Rp 75.000/500ml</span>
+                            <button class="umkm-button" onclick="alert('Hubungi: 0813-4567-8901')">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="min-w-[350px] md:min-w-[450px] bg-gray-900/60 backdrop-blur-lg rounded-2xl p-5">
-          <img src="img/destinasi/destinasi5.jpg" class="w-full h-60 object-cover rounded-xl mb-4">
-          <h3 class="text-2xl font-bold mb-2">Candi Borobudur</h3>
-          <p class="text-gray-300 text-sm">Ikon budaya dunia dengan arsitektur megah.</p>
+    <!-- AGENDA SECTION -->
+    <section class="section" id="agenda">
+        <div class="container">
+            <h2 class="section-title">📅 Agenda Desa</h2>
+            <p style="text-align: center; max-width: 800px; margin: 0 auto 40px; color: #666; font-size: 1.1rem;">
+                Jadwal kegiatan dan event terbaru di Desa Makmur Sejahtera
+            </p>
+            
+            <div class="agenda-timeline">
+                <!-- Agenda 1 -->
+                <div class="agenda-item">
+                    <div class="agenda-date">
+                        <span class="agenda-day">15</span>
+                        <span class="agenda-month">Des 2024</span>
+                    </div>
+                    <h3 class="agenda-title">Pasar Murah Ramadhan</h3>
+                    <span class="agenda-time">⏰ 08.00 - 14.00 WIB</span>
+                    <div class="agenda-location">
+                        📍 Lapangan Desa Makmur Sejahtera
+                    </div>
+                    <p class="agenda-description">
+                        Pasar murah menyambut bulan Ramadhan dengan harga khusus untuk sembako dan kebutuhan 
+                        sehari-hari. Diskon hingga 30% untuk warga desa. Akan ada bazaar UMKM lokal juga.
+                    </p>
+                </div>
+                
+                <!-- Agenda 2 -->
+                <div class="agenda-item">
+                    <div class="agenda-date">
+                        <span class="agenda-day">20</span>
+                        <span class="agenda-month">Des 2024</span>
+                    </div>
+                    <h3 class="agenda-title">Pelatihan Digital Marketing UMKM</h3>
+                    <span class="agenda-time">⏰ 13.00 - 16.00 WIB</span>
+                    <div class="agenda-location">
+                        📍 Balai Desa (Ruang Pertemuan)
+                    </div>
+                    <p class="agenda-description">
+                        Pelatihan gratis untuk pelaku UMKM desa tentang cara promosi online, membuat konten 
+                        media sosial, dan penjualan melalui marketplace. Dibimbing oleh trainer berpengalaman.
+                    </p>
+                </div>
+                
+                <!-- Agenda 3 -->
+                <div class="agenda-item">
+                    <div class="agenda-date">
+                        <span class="agenda-day">25</span>
+                        <span class="agenda-month">Des 2024</span>
+                    </div>
+                    <h3 class="agenda-title">Bakti Sosial Kesehatan Gratis</h3>
+                    <span class="agenda-time">⏰ 09.00 - 15.00 WIB</span>
+                    <div class="agenda-location">
+                        📍 Puskesmas Pembantu Desa
+                    </div>
+                    <p class="agenda-description">
+                        Pemeriksaan kesehatan gratis: tensi darah, gula darah, kolesterol, dan konsultasi 
+                        dokter umum. Kerjasama dengan RS Mitra Sehat dan mahasiswa KKN Universitas Sejahtera.
+                    </p>
+                </div>
+                
+                <!-- Agenda 4 -->
+                <div class="agenda-item">
+                    <div class="agenda-date">
+                        <span class="agenda-day">28</span>
+                        <span class="agenda-month">Des 2024</span>
+                    </div>
+                    <h3 class="agenda-title">Festival Budaya & Pentas Seni</h3>
+                    <span class="agenda-time">⏰ 16.00 - 22.00 WIB</span>
+                    <div class="agenda-location">
+                        📍 Area Wisata Desa (Danau Ceria)
+                    </div>
+                    <p class="agenda-description">
+                        Menampilkan kesenian tradisional: tari lengger, wayang kulit, kentrung, dan drama 
+                        musikal. Akan ada stan kuliner tradisional dan pameran kerajinan tangan warga.
+                    </p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="min-w-[350px] md:min-w-[450px] bg-gray-900/60 backdrop-blur-lg rounded-2xl p-5">
-          <img src="img/destinasi/destinasi3.jpg" class="w-full h-60 object-cover rounded-xl mb-4">
-          <h3 class="text-2xl font-bold mb-2">Labuan Bajo</h3>
-          <p class="text-gray-300 text-sm">Surga wisata tropis dengan lautan biru jernih.</p>
+    <!-- MAP & CONTACT -->
+    <section class="section" id="kontak" style="background: #f9f9f9;">
+        <div class="container">
+            <h2 class="section-title">📍 Lokasi & Kontak</h2>
+            
+            <div class="map-section">
+                <div class="map-header">
+                    <h3 style="color: white; margin: 0;">Peta Lokasi Desa Makmur Sejahtera</h3>
+                </div>
+                <div class="map-container">
+                    [PETA LOKASI DESA]
+                    <p style="text-align: center; padding: 20px;">
+                        Desa Makmur Sejahtera, Kec. Hijau Lestari<br>
+                        Kabupaten Sejahtera, Jawa Tengah 54321<br>
+                        📞 (021) 7654-3210 | ✉️ desa@makmursejahtera.desa.id
+                    </p>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div class="min-w-[350px] md:min-w-[450px] bg-gray-900/60 backdrop-blur-lg rounded-2xl p-5">
-          <img src="img/destinasi/destinasi4.jpg" class="w-full h-60 object-cover rounded-xl mb-4">
-          <h3 class="text-2xl font-bold mb-2">Bromo</h3>
-          <p class="text-gray-300 text-sm">Keindahan sunrise dengan lautan pasir legendaris.</p>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Kontak Desa</h4>
+                    <div class="contact-info">
+                        <span>📍</span>
+                        <span>Jl. Raya Desa No. 1, Makmur Sejahtera</span>
+                    </div>
+                    <div class="contact-info">
+                        <span>📞</span>
+                        <span>(021) 7654-3210</span>
+                    </div>
+                    <div class="contact-info">
+                        <span>✉️</span>
+                        <span>desa@makmursejahtera.desa.id</span>
+                    </div>
+                    <div class="contact-info">
+                        <span>🕒</span>
+                        <span>Senin-Jumat: 08.00-16.00 WIB</span>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Tautan Cepat</h4>
+                    <ul class="footer-links">
+                        <li><a href="#info">Profil Desa</a></li>
+                        <li><a href="#umkm">UMKM Desa</a></li>
+                        <li><a href="#agenda">Agenda Kegiatan</a></li>
+                        <li><a href="#">Galeri Foto</a></li>
+                        <li><a href="#">Berita Desa</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Media Sosial</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Facebook: Desa Makmur Sejahtera</a></li>
+                        <li><a href="#">Instagram: @desamakmursejahtera</a></li>
+                        <li><a href="#">YouTube: Desa Makmur Sejahtera TV</a></li>
+                        <li><a href="#">WhatsApp: 0812-3456-7890</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2024 Website Resmi Desa Makmur Sejahtera. Semua Hak Dilindungi.</p>
+                <p style="margin-top: 10px;">Dikelola oleh Pemerintah Desa Makmur Sejahtera bekerjasama dengan Karang Taruna</p>
+            </div>
         </div>
+    </footer>
 
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- GALERI FOTO -->
-<section id="galeri" class="max-w-6xl mx-auto mt-20 px-4">
-  <h3 class="text-3xl font-bold mb-6 text-gray-800 dark:text-gray-100">Galeri Kegiatan</h3>
-
-  <div class="relative">
-
-    <button id="prevGaleri"
-      class="absolute left-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 
-             text-white p-3 rounded-full z-20 backdrop-blur">‹</button>
-
-    <div id="galeriSlider"
-      class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory px-2 pb-4"></div>
-
-    <button id="nextGaleri"
-      class="absolute right-2 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 
-             text-white p-3 rounded-full z-20 backdrop-blur">›</button>
-
-  </div>
-</section>
-
-<!-- TENTANG -->
-<section id="tentang" class="py-16 max-w-4xl mx-auto px-6">
-  <h2 class="text-3xl font-bold text-blue-700 dark:text-blue-400 mb-6">Tentang Desa Pengkol</h2>
-  <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
-    Desa Pengkol terletak di Kecamatan Nglipar, Gunungkidul. 
-    Desa ini terkenal dengan potensi wisata alam, sungai, perbukitan, dan masyarakat yang ramah.
-  </p>
-</section>
-
-<!-- MAP -->
-<section class="px-6 max-w-4xl mx-auto pb-20">
-  <h2 class="text-3xl font-bold text-blue-700 dark:text-blue-300 mb-4">Lokasi Desa</h2>
-  <iframe 
-  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3954.702780486813!2d110.66340000000001!3d-7.850300000000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a52b70e7f20d1%3A0x8d6c6b1bdea5e7a!2sPengkol%2C%20Nglipar%2C%20Gunungkidul!5e0!3m2!1sid!2sid!4v1733055555555"
-  width="100%" 
-  height="300" 
-  style="border:0;" 
-  allowfullscreen="" 
-  loading="lazy" 
-  referrerpolicy="no-referrer-when-downgrade">
-</iframe>
-
-</section>
-
-<!-- FOOTER -->
-<footer id="kontak" class="bg-blue-700 dark:bg-gray-900 text-white py-10 text-center">
-  <h3 class="text-2xl font-bold mb-2">Kontak & Lokasi</h3>
-  <p>Desa Pengkol, Kecamatan Nglipar, Kabupaten Gunungkidul</p>
-  <p>Telp: 08xx-xxxx-xxxx</p>
-  <p class="mt-6 text-sm opacity-70">© 2025 Website Wisata Pengkol</p>
-</footer>
-
-<!-- ============================
-     SCRIPTS
-============================ -->
-<script>
-/* PARALLAX */
-const hero = document.getElementById("hero-bg");
-window.addEventListener("scroll", () => {
-  hero.style.setProperty("--parallax-y", (window.scrollY * 0.35) + "px");
-});
-
-/* DARK MODE */
-const toggle = document.getElementById("darkToggle");
-const circle = document.getElementById("toggleCircle");
-const html = document.documentElement;
-
-(function initTheme() {
-  const stored = localStorage.getItem("theme");
-  if (stored === "dark" || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-    html.classList.add("dark");
-    circle.classList.add("translate-x-12");
-  }
-})();
-
-toggle.addEventListener("click", () => {
-  html.classList.toggle("dark");
-  html.classList.contains("dark") 
-    ? circle.classList.add("translate-x-12")
-    : circle.classList.remove("translate-x-12");
-
-  localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
-});
-
-/* SLIDER UNGGULAN */
-const slider = document.getElementById("slider");
-const progressBar = document.getElementById("progressBar");
-const slideNow = document.getElementById("slideNow");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
-
-let index = 0;
-const total = slider.children.length;
-
-function updateSlider() {
-  const cardWidth = slider.children[0].getBoundingClientRect().width + 24;
-  slider.style.transform = `translateX(${-index * cardWidth}px)`;
-  slideNow.textContent = String(index + 1).padStart(2, "0");
-  progressBar.style.width = `${((index + 1) / total) * 100}%`;
-}
-
-nextBtn.onclick = () => { index = (index + 1) % total; updateSlider(); };
-prevBtn.onclick = () => { index = (index - 1 + total) % total; updateSlider(); };
-window.addEventListener("load", updateSlider);
-window.addEventListener("resize", updateSlider);
-
-/* GALERI SLIDER */
-const galeriImages = [
-  "img/galeri/foto1.jpg",
-  "img/galeri/foto2.jpg",
-  "img/galeri/foto3.jpg",
-  "img/galeri/foto4.jpg",
-  "img/galeri/foto5.jpg"
-];
-
-const galeriSlider = document.getElementById("galeriSlider");
-const nextGaleriBtn = document.getElementById("nextGaleri");
-const prevGaleriBtn = document.getElementById("prevGaleri");
-
-galeriImages.forEach(src => {
-  const wrap = document.createElement("div");
-  wrap.className =
-    "snap-center flex-shrink-0 w-64 md:w-96 h-40 md:h-64 rounded-xl overflow-hidden shadow-lg bg-gray-200 dark:bg-gray-800 galeri-item";
-
-  wrap.innerHTML = `<img src="${src}" class="w-full h-full object-cover">`;
-  galeriSlider.appendChild(wrap);
-});
-
-function cardGaleriWidth() {
-  const el = document.querySelector("#galeriSlider > .galeri-item");
-  return el ? el.getBoundingClientRect().width + 24 : 300;
-}
-
-prevGaleriBtn.onclick = () =>
-  galeriSlider.scrollBy({ left: -cardGaleriWidth(), behavior: "smooth" });
-
-nextGaleriBtn.onclick = () =>
-  galeriSlider.scrollBy({ left: cardGaleriWidth(), behavior: "smooth" });
-
-</script>
-
+    <script>
+        // Smooth scrolling untuk navigasi
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animasi statistik
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                const finalValue = parseInt(stat.textContent);
+                let startValue = 0;
+                const duration = 2000;
+                const increment = finalValue / (duration / 16);
+                
+                const timer = setInterval(() => {
+                    startValue += increment;
+                    if(startValue >= finalValue) {
+                        stat.textContent = finalValue.toLocaleString();
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(startValue).toLocaleString();
+                    }
+                }, 16);
+            });
+        }
+        
+        // Jalankan animasi saat scroll ke section stats
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    animateStats();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('#info'));
+        
+        // Update tanggal agenda secara dinamis
+        function updateAgendaDates() {
+            const today = new Date();
+            const agendaDates = document.querySelectorAll('.agenda-date');
+            
+            agendaDates.forEach((dateElement, index) => {
+                const agendaDay = dateElement.querySelector('.agenda-day');
+                const agendaMonth = dateElement.querySelector('.agenda-month');
+                
+                // Tambahkan hari ke tanggal saat ini
+                const agendaDate = new Date(today);
+                agendaDate.setDate(today.getDate() + (index + 1) * 5);
+                
+                // Format tanggal
+                const day = agendaDate.getDate();
+                const month = agendaDate.toLocaleDateString('id-ID', { month: 'short' });
+                const year = agendaDate.getFullYear();
+                
+                agendaDay.textContent = day;
+                agendaMonth.textContent = `${month} ${year}`;
+            });
+        }
+        
+        // Update tanggal agenda
+        updateAgendaDates();
+        
+        // Fitur pencarian UMKM sederhana
+        const umkmSearch = document.createElement('input');
+        umkmSearch.type = 'text';
+        umkmSearch.placeholder = 'Cari produk UMKM...';
+        umkmSearch.style.cssText = `
+            display: block;
+            margin: 0 auto 30px;
+            padding: 12px 20px;
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid #4a7c59;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+        `;
+        
+        // Sisipkan search box di atas UMKM grid
+        const umkmSection = document.querySelector('#umkm .container');
+        const umkmTitle = document.querySelector('#umkm .section-title');
+        umkmSection.insertBefore(umkmSearch, umkmTitle.nextSibling.nextSibling);
+        
+        // Fungsi pencarian
+        umkmSearch.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const umkmCards = document.querySelectorAll('.umkm-card');
+            
+            umkmCards.forEach(card => {
+                const title = card.querySelector('.umkm-title').textContent.toLowerCase();
+                const desc = card.querySelector('.umkm-description').textContent.toLowerCase();
+                const category = card.querySelector('.umkm-category').textContent.toLowerCase();
+                
+                if(title.includes(searchTerm) || desc.includes(searchTerm) || category.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    </script>
 </body>
 </html>
